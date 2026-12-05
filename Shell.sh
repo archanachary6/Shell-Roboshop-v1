@@ -29,8 +29,7 @@ validate(){
     else
         echo -e "${G}${2}..success${N}" | tee -a $logs_file
     fi
-}
-'
+} '
 for instance in $@
 do 
 
