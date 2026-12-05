@@ -15,7 +15,7 @@ R="\e[31m"
 G="\e[32m"
 B="\e[34m"
 N="\e[0m"
-
+:<< '
 if [ $user_id -ne 0 ]; then
     echo "Please run this on sudo access"
     exit1
@@ -30,7 +30,7 @@ validate(){
         echo -e "${G}${2}..success${N}" | tee -a $logs_file
     fi
 }
-
+'
 for instance in $@
 do 
 
