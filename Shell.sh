@@ -11,16 +11,16 @@ echo "Create instance "
 for instance in $@
 do 
 
-    echo "Creating instance : $instance "
+    echo "Creating instance: $instance "
 
-instance_id=$(aws ec2 run-instances \
+        instance_id=$(aws ec2 run-instances \
         --image-id $ami_id \
         --instance-type $instance_type \
         --security-groups "roboshop-common" "roboshop-$instance" \
         --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-$instance}]" \
-        --query "Instances[0].InstanceId" \
+        --query 'Instances[0].InstanceId' \
         --output text
         )  
-echo "instance ID : $instance_id "
+        echo "instance ID : $instance_id "
 done
 #echo "Script completed execution $(date +"%F %T")" &>> $logs_file
