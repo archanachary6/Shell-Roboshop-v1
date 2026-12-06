@@ -20,4 +20,4 @@ do
         ) 
         echo "hi ------instance ID : $instance_id "
 done
-echo "Script completed execution $(date +"%F %T")" &>> $logs_file
+echo "Script completed execution $(date +"%F %T")" # &>> $logs_file
