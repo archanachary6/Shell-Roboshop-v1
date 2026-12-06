@@ -1,0 +1,23 @@
+#!/bin/bash
+
+ami_id="ami-0055977a6e828a4f4"
+intance_type="t3.micro"
+domain_name="archana.store"
+hosted_zone_id="Z02621991E99S0DWRPIJY"
+
+echo "Create instance "
+
+for instance in $@
+do 
+    echo "Creating instance: $instance"
+        instance_id=$(aws ec2 run-instances \
+        --image-id $ami_id \
+        --instance-type $instance_type \
+        --security-groups "roboshop-common" "roboshop-$instance" \
+        --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-$instance}]" \
+        --query 'Instances[0].InstanceId' \
+        --output text
+        ) 
+        echo "hi ------instance ID : $instance_id "
+done
+echo "Script completed execution $(date +"%F %T")" &>> $logs_file
