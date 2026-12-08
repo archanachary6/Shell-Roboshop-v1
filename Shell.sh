@@ -4,12 +4,6 @@ ami_id="ami-0055977a6e828a4f4"
 instance_type="t3.micro"
 domain_name="archana6.store"
 hosted_zone_id="Z02621991E99S0DWRPIJY"
-
-#!/bin/bash
-
-ami_id="ami-0055977a6e828a4f4"
-instance_type="t3.micro"
-
 for instance in "$@"
 do
     echo "Creating instance: $instance"
