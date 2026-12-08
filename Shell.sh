@@ -19,7 +19,23 @@ do
         echo "ERROR: Failed to create $instance"
         exit 1
     fi
-    
+    # update the Route 53 record for the instance
+    aws route53 change-resource-record-sets \
+  --hosted-zone-id $hosted_zone_id \
+  --change-batch '{
+    "Changes": [
+      {
+        "Action": "UPSERT",
+        "ResourceRecordSet": {
+          "Name": "$r53_record_name",
+          "Type": "A",
+          "TTL": 1,
+          "ResourceRecords": [{"Value": "$IP"}]
+        }
+      }
+    ]
+  }'
+
     echo "Successfully created $instance. ID: $instance_id"
 done
 if [ "$instance" != "frontend" ]; then
