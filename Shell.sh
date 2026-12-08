@@ -53,5 +53,6 @@ echo "$r53_record record is pointing to $IP"
             }
             ]
         }'
-
+echo "Successfully updated $r53_record record to point to $IP"
+echo "$instance instance created successfully and record updated in route53 ${r53_record} record"
 echo "Script completed execution $(date +"%F %T")"
