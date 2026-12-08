@@ -18,6 +18,6 @@ do
         --query 'Instances[0].InstanceId' \
         --output text
         ) 
-        echo "hi ------instance ID : $instance_id "
+        echo "hi ------instance change ID : $instance_id "
 done
 echo "Script completed execution $(date +"%F %T")" # &>> $logs_file
