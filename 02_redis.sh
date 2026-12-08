@@ -13,7 +13,9 @@ if [ $user_id -ne 0 ]; then
     exit1
 fi
 
-timestamp(){$(date +"%F %T")}
+timestamp(){
+    date +"%F %T"
+    }
 mkdir -p $logs_folder
 echo "Script started execution $(date +"%F %T")" &>> $logs_file
 validate(){
