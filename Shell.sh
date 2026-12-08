@@ -15,13 +15,25 @@ do
         --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-$instance}]" \
         --query 'Instances[0].InstanceId' \
         --output text)
-
     if [ $? -ne 0 ] || [ -z "$instance_id" ] || [ "$instance_id" = "None" ]; then
         echo "ERROR: Failed to create $instance"
         exit 1
     fi
-
+    
     echo "Successfully created $instance. ID: $instance_id"
 done
+if [ "$instance" != "frontend" ]; then
+   IP=$(aws ec2 describe-instances \
+        --instance-ids "$instance_id" \
+        --query 'Reservations[0].Instances[0].PrivateIpAddress' \
+        --output text)
+        r53_record = "$instance.$domain_name"
+        else
+    IP=$(aws ec2 describe-instances \
+        --instance-ids "$instance_id" \
+        --query 'Reservations[0].Instances[0].PublicIpAddress' \
+        --output text)
+    r53_record = "$domain_name"
 
+fi
 echo "Script completed execution $(date +"%F %T")"
