@@ -37,6 +37,7 @@ if [ "$instance" != "frontend" ]; then
 
 fi
 #update r53 record
+echo "$r53_record record is pointing to $IP"
       aws route53 change-resource-record-sets \
         --hosted-zone-id $hosted_zone_id \
         --change-batch '{
