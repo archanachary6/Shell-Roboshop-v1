@@ -34,8 +34,14 @@ if [ "$instance" != "frontend" ]; then
         --query 'Reservations[0].Instances[0].PublicIpAddress' \
         --output text)
     r53_record="$domain_name"
-
+    
 fi
+public_ip=$(aws ec2 describe-instances \
+        --instance-ids "$instance_id" \
+        --query 'Reservations[0].Instances[0].PublicIpAddress' \
+        --output text)
+    echo "Public IP of frontend instance: $public_ip"
+
 #update r53 record
 echo "$r53_record record is pointing to $IP"
       aws route53 change-resource-record-sets \
