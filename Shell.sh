@@ -25,7 +25,7 @@ do
         --instance-ids "$instance_id" \
         --query 'Reservations[0].Instances[0].PublicIpAddress' \
         --output text)
-    echo "Public IP of frontend instance: $public_ip"
+    echo "Public IP of $instance: $public_ip"
 
  done
 if [ "$instance" != "frontend" ]; then
