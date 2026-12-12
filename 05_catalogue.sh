@@ -74,7 +74,7 @@ validate $? "Adding Mongo repo"
 
 dnf install mongodb-mongosh -y &>> $logs_file
 validate $? "Installed MongoDB Client"
-
+echo "take the count of products"
 product_count=$(mongosh --host "mongodb.$domain_name" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2>> $logs_file)
 validate $? "Connecting to MongoDB"
 echo "$product_count" 
