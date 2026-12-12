@@ -76,7 +76,8 @@ dnf install mongodb-mongosh -y &>> $logs_file
 validate $? "Installed MongoDB Client"
 echo "take the count of products"
 
-
+mongosh --host "mongodb.$domain_name" </app/db/master-data.js
+validate $? "Loading catalogue data"
 
 
 systemctl restart catalogue
