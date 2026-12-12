@@ -85,6 +85,7 @@ else
     echo -e "$(timestamp) [INFO] Products are already loaded...${Y}SKIPPING${N}"
 fi
 
+
 systemctl restart catalogue
 validate $? "Restarting Catalogue"
 
