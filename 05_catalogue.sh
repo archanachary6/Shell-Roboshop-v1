@@ -61,6 +61,7 @@ validate $? "Installing dependencies.."
 
 sed -i "s/DOMAIN_NAME/$domain_name/g" "$scripts_dir/catalogue.service"
 validate $? "Updating catalogue.service with domain name"
+
 cp "$scripts_dir/catalogue.service" /etc/systemd/system/catalogue.service
 validate $? "Copied catalogue.service to systemd"
  
