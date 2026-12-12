@@ -63,7 +63,7 @@ sed -i "s/DOMAIN_NAME/$domain_name/g" "$scripts_dir/catalogue.service"
 validate $? "Updating catalogue.service with domain name"
 cp "$scripts_dir/catalogue.service" /etc/systemd/system/catalogue.service
 validate $? "Copied catalogue.service to systemd"
-
+ 
 systemctl daemon-reload &>> $logs_file
 systemctl enable catalogue &>> $logs_file
 systemctl start catalogue &>> $logs_file
@@ -75,17 +75,8 @@ validate $? "Adding Mongo repo"
 dnf install mongodb-mongosh -y &>> $logs_file
 validate $? "Installed MongoDB Client"
 echo "take the count of products"
-product_count=$(mongosh --host "mongodb.$domain_name" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2>> $logs_file)
-validate $? "Connecting to MongoDB"
-echo "$product_count" 
-echo "count retrived"
 
-if [ "$product_count" -eq 0 ]; then
-    mongosh --host "mongodb.$domain_name" </app/db/master-data.js &>> $logs_file
-    validate $? "Loading products"
-else
-    echo -e "$(timestamp) [INFO] Products are already loaded...${Y}SKIPPING${N}"
-fi
+
 
 
 systemctl restart catalogue
