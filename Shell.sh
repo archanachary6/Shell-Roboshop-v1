@@ -12,7 +12,7 @@ do
         --image-id "$ami_id" \
         --instance-type "$instance_type" \
         --security-groups "roboshop-common" "roboshop.$instance" \
-        --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-$instance}]" \
+        --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop.$instance}]" \
         --query 'Instances[0].InstanceId' \
         --output text)
     if [ $? -ne 0 ] || [ -z "$instance_id" ] || [ "$instance_id" = "None" ]; then
@@ -29,13 +29,13 @@ do
 
  done
 if [ "$instance" != "frontend" ]; then
-   IP=$(aws ec2 describe.instances \
+   IP=$(aws ec2 describe-instances \
         --instance-ids "$instance_id" \
         --query 'Reservations[0].Instances[0].PrivateIpAddress' \
         --output text)
         r53_record="$instance.$domain_name"
         else
-    IP=$(aws ec2 describe.instances \
+    IP=$(aws ec2 describe-instances \   
         --instance-ids "$instance_id" \
         --query 'Reservations[0].Instances[0].PublicIpAddress' \
         --output text)
