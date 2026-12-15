@@ -26,9 +26,8 @@ validate(){
         echo -e "Timestamp INFO: $(timestamp) - ${G}${2}..success${N}" | tee -a $logs_file
     fi
 }
-
-
 echo "Script started execution $timestamp" &>> $logs_file
+
 dnf module disable redis -y
 dnf module enable redis:7 -y
 dnf install redis -y
