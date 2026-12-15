@@ -26,23 +26,6 @@ do
         --query 'Reservations[0].Instances[0].PublicIpAddress' \
         --output text)
     echo "Public IP of $instance: $public_ip"
-
- done
-if [ "$instance" != "frontend" ]; then
-   IP=$(aws ec2 describe-instances \
-        --instance-ids "$instance_id" \
-        --query 'Reservations[0].Instances[0].PrivateIpAddress' \
-        --output text)
-        r53_record="$instance.$domain_name"
-        else
-    IP=$(aws ec2 describe-instances \   
-        --instance-ids "$instance_id" \
-        --query 'Reservations[0].Instances[0].PublicIpAddress' \
-        --output text)
-    r53_record="$domain_name"
-    
-fi
-
 #update r53 record
 echo "$r53_record record is pointing to $IP"
       aws route53 change-resource-record-sets \
@@ -62,4 +45,22 @@ echo "$r53_record record is pointing to $IP"
         }'
 echo "Successfully updated $r53_record record to point to $IP"
 echo "$instance instance created successfully and record updated in route53 ${r53_record} record"
+
+
+ done
+if [ "$instance" != "frontend" ]; then
+   IP=$(aws ec2 describe-instances \
+        --instance-ids "$instance_id" \
+        --query 'Reservations[0].Instances[0].PrivateIpAddress' \
+        --output text)
+        r53_record="$instance.$domain_name"
+        else
+    IP=$(aws ec2 describe-instances \   
+        --instance-ids "$instance_id" \
+        --query 'Reservations[0].Instances[0].PublicIpAddress' \
+        --output text)
+    r53_record="$domain_name"
+    
+fi
+
 echo "Script completed execution $(date +"%F %T")"
